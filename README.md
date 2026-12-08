@@ -38,6 +38,10 @@ La dépendance s'installe depuis GitHub :
 
 npm compile `dist/` à l'installation, via le script `prepare`.
 
+npm 12 bloque par défaut les dépendances git et les scripts d'installation. Le modèle ajoute donc deux réglages, limités au projet :
+- `.npmrc` avec `allow-git=root` ;
+- `allowScripts` dans `package.json`, pour le thème et les binaires ffmpeg/ffprobe.
+
 ## Structure
 
 ```text

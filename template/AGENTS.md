@@ -182,4 +182,5 @@ Tout s'importe depuis `'vinzworld-prez-theme'`. **Ne jamais écrire de couleur h
 
 - **Composants et palette.** Changer la référence (tag ou commit) de `vinzworld-prez-theme` dans `package.json`, puis lancer `npm install`.
 - **Fichiers du modèle** (configuration, `AGENTS.md`…). Lancer `copier update` : il demande les réponses manquantes et fusionne les changements.
+- **npm ≥ 12.** Les dépendances git et les scripts d'installation sont bloqués par défaut. `.npmrc` (`allow-git=root`) autorise les dépendances git déclarées dans `package.json`, et `allowScripts` dans `package.json` autorise le thème et les binaires ffmpeg/ffprobe. Ne pas retirer ces réglages.
 - **Composant propre à la présentation.** Le placer dans `src/components/`. S'il devient générique, le proposer au dépôt du thème plutôt que de le dupliquer.
