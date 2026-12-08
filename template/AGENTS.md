@@ -28,7 +28,7 @@ Prérequis du rendu :
 
 ## Flux de travail
 
-1. **Plan de scènes.** Avant d'écrire du code, se mettre d'accord avec l'utilisateur sur une table des scènes. Elle peut être consignée dans un `PLAN.md` :
+1. **Plan de scènes.** Avant d'écrire du code, se mettre d'accord avec l'utilisateur sur une table des scènes :
 
    | # | Scène | Contenu visuel | Durée |
    |---|-------|----------------|-------|
