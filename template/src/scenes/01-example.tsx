@@ -50,7 +50,7 @@ export default makeScene2D(function* (view) {
         alignItems={'center'}
         gap={28}
         x={i % 2 === 0 ? -400 : 400}
-        y={-60 + Math.floor(i / 2) * 170}
+        y={20 + Math.floor(i / 2) * 170}
         width={760}
         height={130}
         paddingLeft={28}
