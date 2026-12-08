@@ -1,10 +1,7 @@
 import {defineConfig} from 'vite';
-import motionCanvas from '@motion-canvas/vite-plugin';
-import ffmpeg from '@motion-canvas/ffmpeg';
+import {vinzworld} from './src/vite';
 
+// Aperçu du thème : `npm start` ouvre la vitrine (showcase/), `npm run showcase` la rend en MP4.
 export default defineConfig({
-  plugins: [
-    motionCanvas(),
-    ffmpeg(),
-  ],
+  plugins: vinzworld({project: './showcase/project.ts'}),
 });

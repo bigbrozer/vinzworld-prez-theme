@@ -1,0 +1,42 @@
+# Modèle Copier des présentations VinzWorld.
+#
+#   copier copy gh:bigbrozer/vinzworld-prez-theme ma-prez   # nouvelle présentation
+#   copier update                                          # dans une présentation existante
+_subdirectory: template
+_answers_file: .copier-answers.yml
+_templates_suffix: .jinja
+_min_copier_version: "9.0.0"
+
+project_name:
+  type: str
+  help: Nom technique (minuscules et tirets) — sert aussi de nom à la vidéo output/<nom>.mp4
+  default: vinzworld-prez
+  validator: >-
+    {% if not (project_name | regex_search('^[a-z0-9][a-z0-9-]*$')) %}
+    Minuscules, chiffres et tirets uniquement.
+    {% endif %}
+
+title:
+  type: str
+  help: Titre affiché dans l'intro et l'outro
+  default: VinzWorld
+
+tagline:
+  type: str
+  help: Phrase d'accroche sous le titre
+  default: Une présentation VinzWorld
+
+url:
+  type: str
+  help: URL à mettre en avant dans l'intro et l'outro (vide pour aucune)
+  default: ""
+
+github_repo:
+  type: str
+  help: Dépôt GitHub du thème (owner/repo)
+  default: bigbrozer/vinzworld-prez-theme
+
+theme_ref:
+  type: str
+  help: Version du thème à installer (tag, branche ou commit)
+  default: "{{ _copier_conf.vcs_ref_hash or 'main' }}"

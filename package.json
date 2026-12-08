@@ -1,22 +1,57 @@
 {
-  "name": "vinzworld-chat",
+  "name": "vinzworld-prez-theme",
+  "version": "0.1.0",
+  "description": "Thème VinzWorld pour Motion Canvas : palette, composants, animations et rendu MP4.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bigbrozer/vinzworld-prez-theme.git"
+  },
   "private": true,
-  "version": "0.0.0",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./vite": {
+      "types": "./dist/vite.d.ts",
+      "import": "./dist/vite.js"
+    },
+    "./assets/*": "./assets/*"
+  },
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "vinzworld-prez": "./bin/vinzworld-prez.mjs"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "assets"
+  ],
   "scripts": {
     "start": "vite",
-    "serve": "vite",
-    "build": "tsc && vite build",
-    "make": "node scripts/render.mjs"
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "showcase": "node bin/vinzworld-prez.mjs render"
   },
   "dependencies": {
+    "playwright-core": "^1.65.1"
+  },
+  "peerDependencies": {
     "@motion-canvas/2d": "^3.17.2",
     "@motion-canvas/core": "^3.17.2",
-    "@motion-canvas/ffmpeg": "^1.1.0"
+    "@motion-canvas/ffmpeg": "^1.1.0",
+    "@motion-canvas/vite-plugin": "^3.17.2",
+    "vite": "^4.0.0"
   },
   "devDependencies": {
+    "@motion-canvas/2d": "^3.17.2",
+    "@motion-canvas/core": "^3.17.2",
+    "@motion-canvas/ffmpeg": "^1.1.0",
     "@motion-canvas/ui": "^3.17.2",
     "@motion-canvas/vite-plugin": "^3.17.2",
-    "playwright-core": "^1.65.1",
+    "@types/node": "^22.20.7",
     "typescript": "^5.2.2",
     "vite": "^4.0.0"
   }
