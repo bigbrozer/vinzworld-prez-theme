@@ -1,6 +1,7 @@
 # vinzworld-prez-theme
 
 Thème **VinzWorld** pour [Motion Canvas](https://motioncanvas.io). Il fournit :
+
 - une palette tirée du logo ;
 - des composants, des animations et une configuration Vite ;
 - une commande de rendu MP4 ;
@@ -39,6 +40,7 @@ La dépendance s'installe depuis GitHub :
 npm compile `dist/` à l'installation, via le script `prepare`.
 
 npm 12 bloque par défaut les dépendances git et les scripts d'installation. Le modèle ajoute donc deux réglages, limités au projet :
+
 - `.npmrc` avec `allow-git=root` ;
 - `allowScripts` dans `package.json`, pour le thème et les binaires ffmpeg/ffprobe.
 
@@ -69,6 +71,7 @@ npm run build      # recompile dist/
 ```
 
 Après une modification, vérifier le résultat dans la vitrine. Pour publier une version :
+
 1. Mettre à jour `version` dans `package.json`.
 2. Créer le tag `git tag vX.Y.Z` et le pousser.
 
