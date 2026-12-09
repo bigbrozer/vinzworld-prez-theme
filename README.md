@@ -18,6 +18,8 @@ npm run make       # rendu → output/<nom>.mp4
 
 Le projet généré contient un `AGENTS.md`, qui guide un agent IA dans l'écriture des scènes. Les présentations existantes récupèrent les évolutions du modèle avec `copier update`.
 
+Le [mode d'emploi](USAGE.md) détaille la suite : écrire ses scènes, produire la vidéo, mettre à jour une présentation et les usages avancés.
+
 ## Utiliser le thème
 
 ```tsx
