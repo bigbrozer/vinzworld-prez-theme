@@ -7,6 +7,9 @@ Thème **VinzWorld** pour [Motion Canvas](https://motioncanvas.io). Il fournit :
 - une commande de rendu MP4 ;
 - un modèle [Copier](https://copier.readthedocs.io) pour créer une nouvelle présentation.
 
+<!-- markdownlint-disable-next-line MD033 -->
+<p align="center"><img src=".readme/vinzworld-showcase.webp" alt="Démonstration du thème VinzWorld" width="100%"></p>
+
 ## Créer une présentation
 
 ```sh
