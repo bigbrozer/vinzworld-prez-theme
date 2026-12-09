@@ -1,10 +1,10 @@
-import {Layout, Rect, RectProps, Txt} from '@motion-canvas/2d';
-import {alpha} from '../theme/alpha';
-import {C} from '../theme/colors';
-import {F} from '../theme/fonts';
-import {WindowDots} from './WindowDots';
+import { Layout, Rect, RectProps, Txt } from "@motion-canvas/2d";
+import { alpha } from "../theme/alpha";
+import { C } from "../theme/colors";
+import { F } from "../theme/fonts";
+import { WindowDots } from "./WindowDots";
 
-export interface AppWindowProps extends Omit<RectProps, 'width'> {
+export interface AppWindowProps extends Omit<RectProps, "width"> {
   /** Largeur en px (nécessaire pour placer les pastilles). Défaut 1440. */
   width?: number;
   /** Texte centré dans la barre de titre. */
@@ -19,7 +19,7 @@ export interface AppWindowProps extends Omit<RectProps, 'width'> {
  */
 export function AppWindow({
   width = 1440,
-  title = '',
+  title = "",
   accent = C.red,
   children,
   ...rest
@@ -27,22 +27,22 @@ export function AppWindow({
   return (
     <Rect
       layout
-      direction={'column'}
+      direction={"column"}
       width={width}
       radius={24}
       fill={alpha(C.bgDeep, 0.96)}
       stroke={alpha(accent, 0.3)}
       lineWidth={2}
-      shadowColor={alpha('#000000', 0.5)}
+      shadowColor={alpha("#000000", 0.5)}
       shadowBlur={60}
       clip
       {...rest}
     >
       <Rect
         layout
-        alignItems={'center'}
-        justifyContent={'center'}
-        width={'100%'}
+        alignItems={"center"}
+        justifyContent={"center"}
+        width={"100%"}
         height={60}
         fill={alpha(C.surface, 0.9)}
       >

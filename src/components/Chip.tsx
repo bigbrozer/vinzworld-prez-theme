@@ -1,8 +1,8 @@
-import {Rect, RectProps, Txt} from '@motion-canvas/2d';
-import {alpha} from '../theme/alpha';
-import {C} from '../theme/colors';
-import {F} from '../theme/fonts';
-import {Icon, IconName} from './Icon';
+import { Rect, RectProps, Txt } from "@motion-canvas/2d";
+import { alpha } from "../theme/alpha";
+import { C } from "../theme/colors";
+import { F } from "../theme/fonts";
+import { Icon, IconName } from "./Icon";
 
 export interface ChipProps extends RectProps {
   /** Texte de la pastille (ex. `#code`). */
@@ -14,11 +14,17 @@ export interface ChipProps extends RectProps {
 }
 
 /** Petite pastille teintée (tag, statut, catégorie). */
-export function Chip({label, color = C.redLight, icon = 'tag', fontSize = 22, ...rest}: ChipProps) {
+export function Chip({
+  label,
+  color = C.redLight,
+  icon = "tag",
+  fontSize = 22,
+  ...rest
+}: ChipProps) {
   return (
     <Rect
       layout
-      alignItems={'center'}
+      alignItems={"center"}
       gap={6}
       paddingTop={6}
       paddingBottom={6}
@@ -29,7 +35,13 @@ export function Chip({label, color = C.redLight, icon = 'tag', fontSize = 22, ..
       {...rest}
     >
       {icon ? <Icon name={icon} color={color} size={fontSize * 0.82} /> : null}
-      <Txt text={label} fontFamily={F.sans} fontSize={fontSize} fontWeight={600} fill={color} />
+      <Txt
+        text={label}
+        fontFamily={F.sans}
+        fontSize={fontSize}
+        fontWeight={600}
+        fill={color}
+      />
     </Rect>
   );
 }

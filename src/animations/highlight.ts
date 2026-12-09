@@ -1,6 +1,6 @@
-import {Rect} from '@motion-canvas/2d';
-import {all, easeInOutCubic, ThreadGenerator} from '@motion-canvas/core';
-import {alpha} from '../theme/alpha';
+import { Rect } from "@motion-canvas/2d";
+import { all, easeInOutCubic, ThreadGenerator } from "@motion-canvas/core";
+import { alpha } from "../theme/alpha";
 
 export interface HighlightOptions {
   /** Échelle de la carte mise en avant (défaut 1.06). */
@@ -18,7 +18,7 @@ export interface HighlightOptions {
 export function* highlight(
   node: Rect,
   color: string,
-  {scale = 1.06, glow = 0.45, duration = 0.5}: HighlightOptions = {},
+  { scale = 1.06, glow = 0.45, duration = 0.5 }: HighlightOptions = {},
 ): ThreadGenerator {
   yield* all(
     node.scale(scale, duration, easeInOutCubic),
@@ -38,7 +38,7 @@ export interface UnhighlightOptions {
 export function* unhighlight(
   node: Rect,
   color: string,
-  {rest = 0.35, duration = 0.4}: UnhighlightOptions = {},
+  { rest = 0.35, duration = 0.4 }: UnhighlightOptions = {},
 ): ThreadGenerator {
   yield* all(
     node.scale(1, duration, easeInOutCubic),

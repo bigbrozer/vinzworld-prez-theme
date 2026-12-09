@@ -31,7 +31,7 @@ npm run make       # rendu → output/<nom>.mp4
 Copier pose quelques questions. Les valeurs par défaut conviennent pour un premier essai.
 
 | Question       | Rôle                                                                |
-|----------------|---------------------------------------------------------------------|
+| -------------- | ------------------------------------------------------------------- |
 | `project_name` | Nom technique, en minuscules et tirets. Donne le nom du MP4         |
 | `title`        | Titre affiché dans l'intro et l'outro                               |
 | `tagline`      | Phrase d'accroche sous le titre                                     |
@@ -74,21 +74,35 @@ src/
 ### Une scène minimale
 
 ```tsx
-import {makeScene2D, Txt} from '@motion-canvas/2d';
-import {createRef, Direction, slideTransition, waitFor} from '@motion-canvas/core';
-import {addHeader, C, F, riseIn, setupBackground} from 'vinzworld-prez-theme';
+import { makeScene2D, Txt } from "@motion-canvas/2d";
+import {
+  createRef,
+  Direction,
+  slideTransition,
+  waitFor,
+} from "@motion-canvas/core";
+import { addHeader, C, F, riseIn, setupBackground } from "vinzworld-prez-theme";
 
 export default makeScene2D(function* (view) {
-  yield* setupBackground(view);                       // fond, halos, grille
-  const header = addHeader(view, {kicker: '02 · Sujet', title: 'Mon titre'});
+  yield* setupBackground(view); // fond, halos, grille
+  const header = addHeader(view, { kicker: "02 · Sujet", title: "Mon titre" });
 
   const msg = createRef<Txt>();
-  view.add(<Txt ref={msg} text={'Bonjour'} fontFamily={F.sans} fontSize={60} fill={C.text} opacity={0} />);
+  view.add(
+    <Txt
+      ref={msg}
+      text={"Bonjour"}
+      fontFamily={F.sans}
+      fontSize={60}
+      fill={C.text}
+      opacity={0}
+    />,
+  );
 
-  yield* slideTransition(Direction.Right, 0.7);       // entrée depuis la scène précédente
+  yield* slideTransition(Direction.Right, 0.7); // entrée depuis la scène précédente
   yield* header();
   yield* riseIn(msg());
-  yield* waitFor(2);                                  // temps de lecture
+  yield* waitFor(2); // temps de lecture
 });
 ```
 
@@ -168,14 +182,14 @@ copier copy --defaults \
   --data project_name=demo-ia \
   --data title="L'IA au quotidien" \
   --data tagline="Démo en 3 minutes" \
-  --data url=vinzworld.fr \
+  --data url=example.com \
   gh:bigbrozer/vinzworld-prez-theme demo-ia
 ```
 
 ### Réglages du rendu
 
 | Variable        | Défaut                                                                          | Effet                            |
-|-----------------|---------------------------------------------------------------------------------|----------------------------------|
+| --------------- | ------------------------------------------------------------------------------- | -------------------------------- |
 | `CHROMIUM_PATH` | Chromium de Playwright, puis `/usr/bin/chromium`, puis `/usr/bin/google-chrome` | Navigateur utilisé pour le rendu |
 | `RENDER_PORT`   | `9123`                                                                          | Port du serveur de rendu         |
 
@@ -183,7 +197,7 @@ copier copy --defaults \
 CHROMIUM_PATH=/opt/chromium/chrome RENDER_PORT=9200 npm run make
 ```
 
-Les réglages vidéo (fps de l'aperçu et du rendu, couleur de fond, plage rendue) sont dans `src/project.meta`. Le plus simple est de les modifier depuis l'onglet *Video Settings* de l'éditeur, qui réécrit ce fichier. Les fichiers `.meta` se committent mais ne s'éditent pas à la main.
+Les réglages vidéo (fps de l'aperçu et du rendu, couleur de fond, plage rendue) sont dans `src/project.meta`. Le plus simple est de les modifier depuis l'onglet _Video Settings_ de l'éditeur, qui réécrit ce fichier. Les fichiers `.meta` se committent mais ne s'éditent pas à la main.
 
 Le nom de la vidéo vient du `name` de `makeProject` dans `src/project.ts`.
 
@@ -194,8 +208,8 @@ Le nom de la vidéo vient du `name` de `makeProject` dans `src/project.ts`.
 ```ts
 export default defineConfig({
   plugins: vinzworld({
-    project: './src/project.ts',   // un ou plusieurs projets Motion Canvas
-    output: './output',            // dossier des rendus
+    project: "./src/project.ts", // un ou plusieurs projets Motion Canvas
+    output: "./output", // dossier des rendus
   }),
 });
 ```
@@ -235,11 +249,11 @@ Ne pas les retirer : sans eux, `npm install` échoue ou installe un thème sans 
 
 ## Dépannage
 
-| Symptôme | Cause probable | Solution |
-| --- | --- | --- |
-| Le texte change de police ou la mise en page se décale | Fira Sans ou Fira Code absente | Installer les polices, puis relancer l'éditeur |
-| `Cannot find module 'vinzworld-prez-theme'` ou `dist/` manquant | Script `prepare` bloqué par npm | Vérifier `allowScripts`, puis `npm install` |
-| Erreur `instanceof`, ou nœud non reconnu | Deux copies de Motion Canvas chargées | Vérifier que `vite.config.ts` utilise `vinzworld()` |
-| `npm run make` : port déjà utilisé | Un autre rendu tourne, ou le port est pris | Changer `RENDER_PORT` |
-| `npm run make` : navigateur introuvable | Pas de Chromium | Installer Chromium ou définir `CHROMIUM_PATH` |
-| `copier update` refuse de démarrer | Projet hors git, ou modifications non committées | Committer, puis relancer |
+| Symptôme                                                        | Cause probable                                   | Solution                                            |
+| --------------------------------------------------------------- | ------------------------------------------------ | --------------------------------------------------- |
+| Le texte change de police ou la mise en page se décale          | Fira Sans ou Fira Code absente                   | Installer les polices, puis relancer l'éditeur      |
+| `Cannot find module 'vinzworld-prez-theme'` ou `dist/` manquant | Script `prepare` bloqué par npm                  | Vérifier `allowScripts`, puis `npm install`         |
+| Erreur `instanceof`, ou nœud non reconnu                        | Deux copies de Motion Canvas chargées            | Vérifier que `vite.config.ts` utilise `vinzworld()` |
+| `npm run make` : port déjà utilisé                              | Un autre rendu tourne, ou le port est pris       | Changer `RENDER_PORT`                               |
+| `npm run make` : navigateur introuvable                         | Pas de Chromium                                  | Installer Chromium ou définir `CHROMIUM_PATH`       |
+| `copier update` refuse de démarrer                              | Projet hors git, ou modifications non committées | Committer, puis relancer                            |

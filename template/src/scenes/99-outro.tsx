@@ -1,7 +1,31 @@
-import {Circle, Gradient, Layout, makeScene2D, Rect, Txt} from '@motion-canvas/2d';
-import {all, createRef, easeInCubic, easeOutBack, easeOutCubic, fadeTransition, waitFor} from '@motion-canvas/core';
-import {alpha, C, F, Pill, popIn, riseIn, setupBackground, VinzWorldLogo} from 'vinzworld-prez-theme';
-import {LINK, TITLE} from '../constants';
+import {
+  Circle,
+  Gradient,
+  Layout,
+  makeScene2D,
+  Rect,
+  Txt,
+} from "@motion-canvas/2d";
+import {
+  all,
+  createRef,
+  easeInCubic,
+  easeOutBack,
+  easeOutCubic,
+  fadeTransition,
+  waitFor,
+} from "@motion-canvas/core";
+import {
+  alpha,
+  C,
+  F,
+  Pill,
+  popIn,
+  riseIn,
+  setupBackground,
+  VinzWorldLogo,
+} from "vinzworld-prez-theme";
+import { LINK, TITLE } from "../constants";
 
 export default makeScene2D(function* (view) {
   yield* setupBackground(view);
@@ -21,7 +45,7 @@ export default makeScene2D(function* (view) {
       <Txt
         ref={thanks}
         y={-20}
-        text={'Merci !'}
+        text={"Merci !"}
         fontFamily={F.sans}
         fontWeight={800}
         fontSize={110}
@@ -30,20 +54,57 @@ export default makeScene2D(function* (view) {
       />
       {LINK ? (
         <>
-          <Circle ref={ring} y={150} width={1000} height={130} stroke={alpha(C.ember, 0.6)} lineWidth={3} opacity={0} />
-          <Pill ref={url} y={150} size={'lg'} stroke={alpha(C.redLight, 0.8)} opacity={0}>
+          <Circle
+            ref={ring}
+            y={150}
+            width={1000}
+            height={130}
+            stroke={alpha(C.ember, 0.6)}
+            lineWidth={3}
+            opacity={0}
+          />
+          <Pill
+            ref={url}
+            y={150}
+            size={"lg"}
+            stroke={alpha(C.redLight, 0.8)}
+            opacity={0}
+          >
             <Txt
               text={LINK}
               fontFamily={F.mono}
               fontWeight={600}
               fontSize={54}
-              fill={new Gradient({from: [-400, 0], to: [400, 0], stops: [{offset: 0, color: C.redLight}, {offset: 1, color: C.ember}]})}
+              fill={
+                new Gradient({
+                  from: [-400, 0],
+                  to: [400, 0],
+                  stops: [
+                    { offset: 0, color: C.redLight },
+                    { offset: 1, color: C.ember },
+                  ],
+                })
+              }
             />
           </Pill>
         </>
       ) : null}
-      <Txt ref={brand} y={330} text={TITLE} fontFamily={F.sans} fontSize={34} fill={C.muted} opacity={0} />
-      <Rect ref={curtain} width={1920} height={1080} fill={'#000000'} opacity={0} />
+      <Txt
+        ref={brand}
+        y={330}
+        text={TITLE}
+        fontFamily={F.sans}
+        fontSize={34}
+        fill={C.muted}
+        opacity={0}
+      />
+      <Rect
+        ref={curtain}
+        width={1920}
+        height={1080}
+        fill={"#000000"}
+        opacity={0}
+      />
     </>,
   );
 

@@ -3,8 +3,8 @@
  * (paquets Fira Sans / Fira Code) : le canvas utilise les polices système.
  */
 export const F = {
-  sans: 'Fira Sans',
-  mono: 'Fira Code',
+  sans: "Fira Sans",
+  mono: "Fira Code",
 } as const;
 
 /** Chasse d'un caractère de Fira Code : 600/1000 em. */

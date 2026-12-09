@@ -1,7 +1,28 @@
-import {Circle, Gradient, Layout, makeScene2D, Rect, Txt} from '@motion-canvas/2d';
-import {all, createRef, easeOutBack, easeOutCubic, linear, waitFor} from '@motion-canvas/core';
-import {alpha, C, F, Pill, setupBackground, VinzWorldLogo} from 'vinzworld-prez-theme';
-import {LINK, TAGLINE, TITLE} from '../constants';
+import {
+  Circle,
+  Gradient,
+  Layout,
+  makeScene2D,
+  Rect,
+  Txt,
+} from "@motion-canvas/2d";
+import {
+  all,
+  createRef,
+  easeOutBack,
+  easeOutCubic,
+  linear,
+  waitFor,
+} from "@motion-canvas/core";
+import {
+  alpha,
+  C,
+  F,
+  Pill,
+  setupBackground,
+  VinzWorldLogo,
+} from "vinzworld-prez-theme";
+import { LINK, TAGLINE, TITLE } from "../constants";
 
 export default makeScene2D(function* (view) {
   yield* setupBackground(view);
@@ -22,12 +43,12 @@ export default makeScene2D(function* (view) {
         scale={0}
         fill={
           new Gradient({
-            type: 'radial',
+            type: "radial",
             fromRadius: 0,
             toRadius: 180,
             stops: [
-              {offset: 0, color: alpha(C.red, 0.5)},
-              {offset: 1, color: alpha(C.red, 0)},
+              { offset: 0, color: alpha(C.red, 0.5) },
+              { offset: 1, color: alpha(C.red, 0) },
             ],
           })
         }
@@ -45,16 +66,33 @@ export default makeScene2D(function* (view) {
         fill={C.text}
         opacity={0}
       />
-      <Txt ref={tag} y={210} text={TAGLINE} fontFamily={F.sans} fontSize={44} fill={C.muted} opacity={0} />
+      <Txt
+        ref={tag}
+        y={210}
+        text={TAGLINE}
+        fontFamily={F.sans}
+        fontSize={44}
+        fill={C.muted}
+        opacity={0}
+      />
       {LINK ? (
         <Pill ref={pill} y={320} opacity={0}>
-          <Txt ref={url} text={''} fontFamily={F.mono} fontSize={36} fill={C.ember} />
+          <Txt
+            ref={url}
+            text={""}
+            fontFamily={F.mono}
+            fontSize={36}
+            fill={C.ember}
+          />
         </Pill>
       ) : null}
     </>,
   );
 
-  yield* all(logo().scale(1, 0.9, easeOutBack), halo().scale(1.6, 1.2, easeOutCubic));
+  yield* all(
+    logo().scale(1, 0.9, easeOutBack),
+    halo().scale(1.6, 1.2, easeOutCubic),
+  );
   yield* all(title().opacity(1, 0.6), title().y(60, 0.7, easeOutCubic));
   yield* all(tag().opacity(1, 0.6), tag().y(190, 0.6, easeOutCubic));
   if (LINK) {

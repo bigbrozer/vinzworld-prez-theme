@@ -1,7 +1,12 @@
-import {Layout, Rect, Txt, View2D} from '@motion-canvas/2d';
-import {all, createRef, easeOutCubic, ThreadGenerator} from '@motion-canvas/core';
-import {C} from '../theme/colors';
-import {F} from '../theme/fonts';
+import { Layout, Rect, Txt, View2D } from "@motion-canvas/2d";
+import {
+  all,
+  createRef,
+  easeOutCubic,
+  ThreadGenerator,
+} from "@motion-canvas/core";
+import { C } from "../theme/colors";
+import { F } from "../theme/fonts";
 
 export interface HeaderOptions {
   /** Petit texte au-dessus du titre, par convention `NN · Thème` (affiché en capitales). */
@@ -18,7 +23,10 @@ export interface HeaderOptions {
  * Ajoute l'en-tête d'une scène (kicker, titre, barre, sous-titre), invisible,
  * et renvoie l'animation d'apparition à lancer avec `yield* header()`.
  */
-export function addHeader(view: View2D, opts: HeaderOptions): () => ThreadGenerator {
+export function addHeader(
+  view: View2D,
+  opts: HeaderOptions,
+): () => ThreadGenerator {
   const root = createRef<Layout>();
   const bar = createRef<Rect>();
   const accent = opts.accent ?? C.redLight;
@@ -27,8 +35,8 @@ export function addHeader(view: View2D, opts: HeaderOptions): () => ThreadGenera
     <Layout
       ref={root}
       layout
-      direction={'column'}
-      alignItems={'center'}
+      direction={"column"}
+      alignItems={"center"}
       gap={14}
       y={y + 24}
       opacity={0}
@@ -40,8 +48,21 @@ export function addHeader(view: View2D, opts: HeaderOptions): () => ThreadGenera
         letterSpacing={6}
         fill={accent}
       />
-      <Txt text={opts.title} fontFamily={F.sans} fontWeight={800} fontSize={76} fill={C.text} />
-      <Rect ref={bar} width={0} height={6} radius={3} fill={accent} marginTop={2} />
+      <Txt
+        text={opts.title}
+        fontFamily={F.sans}
+        fontWeight={800}
+        fontSize={76}
+        fill={C.text}
+      />
+      <Rect
+        ref={bar}
+        width={0}
+        height={6}
+        radius={3}
+        fill={accent}
+        marginTop={2}
+      />
       {opts.subtitle ? (
         <Txt
           text={opts.subtitle}
@@ -49,7 +70,7 @@ export function addHeader(view: View2D, opts: HeaderOptions): () => ThreadGenera
           fontSize={32}
           fill={C.muted}
           marginTop={8}
-          textAlign={'center'}
+          textAlign={"center"}
         />
       ) : null}
     </Layout>,

@@ -1,3 +1,3 @@
-export * from './alpha';
-export * from './colors';
-export * from './fonts';
+export * from "./alpha";
+export * from "./colors";
+export * from "./fonts";

@@ -8,13 +8,13 @@
  * export default defineConfig({plugins: vinzworld()});
  * ```
  */
-import motionCanvasModule from '@motion-canvas/vite-plugin';
-import ffmpegModule from '@motion-canvas/ffmpeg';
-import type {Plugin, PluginOption} from 'vite';
+import motionCanvasModule from "@motion-canvas/vite-plugin";
+import ffmpegModule from "@motion-canvas/ffmpeg";
+import type { Plugin, PluginOption } from "vite";
 
 // Les plugins Motion Canvas sont publiés en CommonJS : sous Node ESM, l'import
 // par défaut renvoie `module.exports`, d'où le dépliage de `default`.
-const unwrap = <T>(m: T): T => ((m as {default?: T}).default ?? m);
+const unwrap = <T>(m: T): T => (m as { default?: T }).default ?? m;
 const motionCanvas = unwrap(motionCanvasModule);
 const ffmpeg = unwrap(ffmpegModule);
 
@@ -32,16 +32,20 @@ export interface VinzWorldOptions {
  */
 export function vinzworld(options: VinzWorldOptions = {}): PluginOption[] {
   const theme: Plugin = {
-    name: 'vinzworld-prez-theme',
+    name: "vinzworld-prez-theme",
     config: () => ({
       resolve: {
-        dedupe: ['@motion-canvas/core', '@motion-canvas/2d'],
+        dedupe: ["@motion-canvas/core", "@motion-canvas/2d"],
       },
       optimizeDeps: {
         // Servi tel quel : pas de pré-bundle qui embarquerait sa propre copie de Motion Canvas.
-        exclude: ['vinzworld-prez-theme'],
+        exclude: ["vinzworld-prez-theme"],
       },
     }),
   };
-  return [motionCanvas({project: options.project, output: options.output}), ffmpeg(), theme];
+  return [
+    motionCanvas({ project: options.project, output: options.output }),
+    ffmpeg(),
+    theme,
+  ];
 }

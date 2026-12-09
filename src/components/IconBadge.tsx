@@ -1,13 +1,18 @@
-import {Rect} from '@motion-canvas/2d';
-import {alpha} from '../theme/alpha';
-import {C} from '../theme/colors';
-import {Icon, IconProps} from './Icon';
+import { Rect } from "@motion-canvas/2d";
+import { alpha } from "../theme/alpha";
+import { C } from "../theme/colors";
+import { Icon, IconProps } from "./Icon";
 
 /**
  * Pastille arrondie teintée contenant une icône. Hors layout : la placer dans
  * un `<Rect width={size} height={size}>` pour qu'elle occupe sa place dans un flex.
  */
-export function IconBadge({name, color = C.redLight, size = 72, ...rest}: IconProps) {
+export function IconBadge({
+  name,
+  color = C.redLight,
+  size = 72,
+  ...rest
+}: IconProps) {
   return (
     <Rect
       width={size}

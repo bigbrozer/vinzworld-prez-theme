@@ -1,0 +1,7 @@
+# Ignore artifacts:
+assets
+bin
+build
+coverage
+dist
+output

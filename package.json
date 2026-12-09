@@ -33,7 +33,9 @@
     "start": "vite",
     "build": "tsc -p tsconfig.build.json",
     "prepare": "npm run build",
-    "showcase": "node bin/vinzworld-prez.mjs render"
+    "showcase": "node bin/vinzworld-prez.mjs render",
+    "lint": "prettier . --write",
+    "lint:check": "prettier . --check"
   },
   "dependencies": {
     "playwright-core": "^1.65.1"
@@ -52,6 +54,7 @@
     "@motion-canvas/ui": "^3.17.2",
     "@motion-canvas/vite-plugin": "^3.17.2",
     "@types/node": "^22.20.7",
+    "prettier": "3.10.2",
     "typescript": "^5.2.2",
     "vite": "^4.0.0"
   }

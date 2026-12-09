@@ -11,17 +11,18 @@ Le contenu affiché est **en français** : textes à l'écran, commentaires de c
 
 ## Commandes
 
-| Commande               | Effet                                                                                 |
-|------------------------|---------------------------------------------------------------------------------------|
-| `npm install`          | Installe Motion Canvas et le thème (depuis GitHub, compilé à l'installation)           |
-| `npm start`            | Éditeur Motion Canvas avec aperçu en direct sur <http://localhost:9000>               |
-| `npx tsc --noEmit`     | Vérification des types : à lancer après chaque modification                          |
-| `npm run make`         | Rendu headless → `output/<project_name>.mp4` (1920×1080, 60 fps)                       |
+| Commande           | Effet                                                                        |
+| ------------------ | ---------------------------------------------------------------------------- |
+| `npm install`      | Installe Motion Canvas et le thème (depuis GitHub, compilé à l'installation) |
+| `npm start`        | Éditeur Motion Canvas avec aperçu en direct sur <http://localhost:9000>      |
+| `npx tsc --noEmit` | Vérification des types : à lancer après chaque modification                  |
+| `npm run make`     | Rendu headless → `output/<project_name>.mp4` (1920×1080, 60 fps)             |
 
 Prérequis du rendu :
+
 - **Chromium** : celui de Playwright, sinon `/usr/bin/chromium`, ou le chemin donné par `CHROMIUM_PATH`.
 - **ffmpeg** : fourni par `@motion-canvas/ffmpeg`.
-- **Polices** : *Fira Sans* et *Fira Code* installées sur le système. Le canvas utilise les polices système ; sans elles, le texte retombe sur une autre police et la mise en page se décale.
+- **Polices** : _Fira Sans_ et _Fira Code_ installées sur le système. Le canvas utilise les polices système ; sans elles, le texte retombe sur une autre police et la mise en page se décale.
 - **Port** : `RENDER_PORT`, 9123 par défaut, change le port du serveur de rendu.
 
 ---
@@ -30,10 +31,10 @@ Prérequis du rendu :
 
 1. **Plan de scènes.** Avant d'écrire du code, se mettre d'accord avec l'utilisateur sur une table des scènes :
 
-   | # | Scène | Contenu visuel | Durée |
-   |---|-------|----------------|-------|
-   | 0 | **Intro** | Logo, titre, accroche, URL | 5-8 s |
-   | 1 | **…** | Titre + explication courte + liste animée de … | 10-15 s |
+   | #   | Scène     | Contenu visuel                                 | Durée   |
+   | --- | --------- | ---------------------------------------------- | ------- |
+   | 0   | **Intro** | Logo, titre, accroche, URL                     | 5-8 s   |
+   | 1   | **…**     | Titre + explication courte + liste animée de … | 10-15 s |
 
 2. **Une scène par ligne.** Chaque scène est un fichier `src/scenes/NN-slug.tsx`, enregistré dans l'ordre dans `src/project.ts`. La scène `01-example.tsx` est un modèle à dupliquer puis à supprimer.
 3. **Vérification.** Lancer `npx tsc --noEmit`, puis contrôler l'aperçu avec `npm start` si un navigateur est disponible.
@@ -65,9 +66,22 @@ vite.config.ts        plugins: vinzworld()  (Motion Canvas + FFmpeg + dédoublon
 ## Anatomie d'une scène
 
 ```tsx
-import {Layout, makeScene2D, Rect, Txt} from '@motion-canvas/2d';
-import {createRef, Direction, sequence, slideTransition, waitFor} from '@motion-canvas/core';
-import {addHeader, alpha, C, F, riseIn, setupBackground} from 'vinzworld-prez-theme';
+import { Layout, makeScene2D, Rect, Txt } from "@motion-canvas/2d";
+import {
+  createRef,
+  Direction,
+  sequence,
+  slideTransition,
+  waitFor,
+} from "@motion-canvas/core";
+import {
+  addHeader,
+  alpha,
+  C,
+  F,
+  riseIn,
+  setupBackground,
+} from "vinzworld-prez-theme";
 
 export default makeScene2D(function* (view) {
   // 1. Fond : halos de deux couleurs (haut-gauche, bas-droite) + grille.
@@ -75,9 +89,9 @@ export default makeScene2D(function* (view) {
 
   // 2. En-tête : kicker « NN · Thème », titre, sous-titre. Couleur d'accent cohérente avec la scène.
   const header = addHeader(view, {
-    kicker: '02 · Outils',
+    kicker: "02 · Outils",
     title: "L'IA a des outils",
-    subtitle: 'Elle les invoque automatiquement',
+    subtitle: "Elle les invoque automatiquement",
     accent: C.ember,
   });
 
@@ -88,12 +102,13 @@ export default makeScene2D(function* (view) {
   // 4. Animer : transition d'entrée, en-tête, apparitions, mises en avant, pause finale.
   yield* slideTransition(Direction.Right, 0.7); // fadeTransition(0.6) pour l'outro
   yield* header();
-  yield* sequence(0.15, ...cards.map(c => riseIn(c(), 0.5, 40)));
+  yield* sequence(0.15, ...cards.map((c) => riseIn(c(), 0.5, 40)));
   yield* waitFor(1.5); // laisser le temps de lire avant la scène suivante
 });
 ```
 
 Conventions :
+
 - La première scène (intro) n'a pas de transition. Les scènes suivantes utilisent `slideTransition(Direction.Right, 0.7)` et l'outro `fadeTransition(0.6)`, puis un rideau noir.
 - Un **kicker** est numéroté comme le fichier : `'03 · Skills'`. Il s'affiche en capitales.
 - Chaque scène finit sur un `waitFor` de 1 à 3 s.
@@ -105,15 +120,15 @@ Conventions :
 
 Tout s'importe depuis `'vinzworld-prez-theme'`. **Ne jamais écrire de couleur hexadécimale en dur** dans une scène. Utiliser les jetons, et `alpha(couleur, opacité)` pour les transparences.
 
-| Jeton `C.*`                         | Valeur                          | Usage                                               |
-|-------------------------------------|---------------------------------|-----------------------------------------------------|
-| `bg`, `bgDeep`                      | `#0e0c0d`, `#080707`            | fond de scène ; terminaux, barres, gélules sombres  |
-| `surface`, `surface2`, `border`     | `#1b1819`, `#252122`, `#3a3334` | cartes (souvent `alpha(C.surface, 0.8–0.9)`)        |
-| `red`, `redLight`, `blood`          | `#e3262e`, `#ff5c61`, `#8f1016` | **marque** : accent principal, titres, halos        |
-| `silver`                            | `#b8babd`                       | gris du logo, accent neutre                         |
-| `ember`, `amber`, `rose`, `steel`   | `#ff7a1a`, `#f5b82e`, `#ff8fa3`, `#7d8a99` | accents secondaires (listes)             |
-| `success`                           | `#3ecf8e`                       | **statut uniquement** : ✓, en ligne, pastille verte |
-| `text`, `muted`, `dim`              | `#f5f3f3`, `#b3abac`, `#6f6768` | texte principal, secondaire, discret                |
+| Jeton `C.*`                       | Valeur                                     | Usage                                               |
+| --------------------------------- | ------------------------------------------ | --------------------------------------------------- |
+| `bg`, `bgDeep`                    | `#0e0c0d`, `#080707`                       | fond de scène ; terminaux, barres, gélules sombres  |
+| `surface`, `surface2`, `border`   | `#1b1819`, `#252122`, `#3a3334`            | cartes (souvent `alpha(C.surface, 0.8–0.9)`)        |
+| `red`, `redLight`, `blood`        | `#e3262e`, `#ff5c61`, `#8f1016`            | **marque** : accent principal, titres, halos        |
+| `silver`                          | `#b8babd`                                  | gris du logo, accent neutre                         |
+| `ember`, `amber`, `rose`, `steel` | `#ff7a1a`, `#f5b82e`, `#ff8fa3`, `#7d8a99` | accents secondaires (listes)                        |
+| `success`                         | `#3ecf8e`                                  | **statut uniquement** : ✓, en ligne, pastille verte |
+| `text`, `muted`, `dim`            | `#f5f3f3`, `#b3abac`, `#6f6768`            | texte principal, secondaire, discret                |
 
 - Pour colorer les éléments d'une liste, utiliser `ACCENTS` ou `accent(i)` (rouge, braise, ambre, argent, rose, acier, en boucle).
 - Polices : `F.sans` (Fira Sans) pour le texte et `F.mono` (Fira Code) pour le code, les URL et les kickers.
@@ -126,33 +141,33 @@ Tout s'importe depuis `'vinzworld-prez-theme'`. **Ne jamais écrire de couleur h
 
 ### Composants (JSX)
 
-| Composant | Props principales | Rôle |
-|---|---|---|
-| `<Icon name color size/>` | `name: IconName` | Icône au trait, dessinée sur une grille 24×24 |
-| `<IconBadge name color size/>` | | Icône dans une pastille teintée. Hors layout : l'envelopper dans `<Rect width={size} height={size}>` à l'intérieur d'un flex |
-| `<Chip label color icon fontSize/>` | `icon: IconName \| null` | Petite étiquette teintée (tag, statut) |
-| `<Avatar letter a b size/>` | `a`, `b` : couleurs du dégradé | Avatar rond avec une initiale |
-| `<Pill color variant size>…</Pill>` | `variant: 'tint' \| 'dark'`, `size: 'sm' \| 'md' \| 'lg'` | Gélule flex horizontale : URL, barre de prompt, lien copié |
-| `<AppWindow title width accent>…</AppWindow>` | `width: number` | Fenêtre sombre avec barre de titre et pastilles. Les enfants s'empilent en colonne |
-| `<MonoLine text color fontSize/>` | | Ligne monospace qui **conserve les espaces multiples** (sortie de terminal en colonnes) |
-| `<VinzWorldLogo size/>` | | Logo VinzWorld, carré à fond transparent |
-| `WindowDots()` | | Les 3 pastilles d'une barre de fenêtre (tableau de nœuds) |
+| Composant                                     | Props principales                                         | Rôle                                                                                                                         |
+| --------------------------------------------- | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `<Icon name color size/>`                     | `name: IconName`                                          | Icône au trait, dessinée sur une grille 24×24                                                                                |
+| `<IconBadge name color size/>`                |                                                           | Icône dans une pastille teintée. Hors layout : l'envelopper dans `<Rect width={size} height={size}>` à l'intérieur d'un flex |
+| `<Chip label color icon fontSize/>`           | `icon: IconName \| null`                                  | Petite étiquette teintée (tag, statut)                                                                                       |
+| `<Avatar letter a b size/>`                   | `a`, `b` : couleurs du dégradé                            | Avatar rond avec une initiale                                                                                                |
+| `<Pill color variant size>…</Pill>`           | `variant: 'tint' \| 'dark'`, `size: 'sm' \| 'md' \| 'lg'` | Gélule flex horizontale : URL, barre de prompt, lien copié                                                                   |
+| `<AppWindow title width accent>…</AppWindow>` | `width: number`                                           | Fenêtre sombre avec barre de titre et pastilles. Les enfants s'empilent en colonne                                           |
+| `<MonoLine text color fontSize/>`             |                                                           | Ligne monospace qui **conserve les espaces multiples** (sortie de terminal en colonnes)                                      |
+| `<VinzWorldLogo size/>`                       |                                                           | Logo VinzWorld, carré à fond transparent                                                                                     |
+| `WindowDots()`                                |                                                           | Les 3 pastilles d'une barre de fenêtre (tableau de nœuds)                                                                    |
 
 `IconName` vaut l'une de ces valeurs :
 `globe`, `search`, `code`, `file`, `image`, `database`, `chat`, `users`, `folder`, `tag`, `link`, `terminal`, `spark`, `video`.
 
 ### Fonctions de scène
 
-| Fonction | Rôle |
-|---|---|
-| `yield* setupBackground(view, a?, b?)` | Fond, halos dérivants et grille. Toujours en premier |
-| `const h = addHeader(view, {kicker, title, subtitle?, y?, accent?})` puis `yield* h()` | En-tête de scène, en y = -390 par défaut |
-| `yield* popIn(node, duration?, from?)` | Apparition avec rebond (le nœud part de `opacity={0}`) |
-| `yield* riseIn(node, duration?, dy?)` | Apparition en montant |
-| `yield* slideIn(node, duration?, dx?)` | Apparition en glissant (`dx < 0` : depuis la gauche) |
-| `yield* highlight(rect, color, {scale, glow, duration}?)` | Mise en avant d'une carte : la carte doit avoir `shadowBlur` et `shadowColor={alpha(color, 0)}` |
-| `yield* unhighlight(rect, color, {rest, duration}?)` | Retour au repos (`rest` = opacité de la bordure) |
-| `noLayout(node)` | Désactive le flex sur un dessin vectoriel (coordonnées absolues) |
+| Fonction                                                                               | Rôle                                                                                            |
+| -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `yield* setupBackground(view, a?, b?)`                                                 | Fond, halos dérivants et grille. Toujours en premier                                            |
+| `const h = addHeader(view, {kicker, title, subtitle?, y?, accent?})` puis `yield* h()` | En-tête de scène, en y = -390 par défaut                                                        |
+| `yield* popIn(node, duration?, from?)`                                                 | Apparition avec rebond (le nœud part de `opacity={0}`)                                          |
+| `yield* riseIn(node, duration?, dy?)`                                                  | Apparition en montant                                                                           |
+| `yield* slideIn(node, duration?, dx?)`                                                 | Apparition en glissant (`dx < 0` : depuis la gauche)                                            |
+| `yield* highlight(rect, color, {scale, glow, duration}?)`                              | Mise en avant d'une carte : la carte doit avoir `shadowBlur` et `shadowColor={alpha(color, 0)}` |
+| `yield* unhighlight(rect, color, {rest, duration}?)`                                   | Retour au repos (`rest` = opacité de la bordure)                                                |
+| `noLayout(node)`                                                                       | Désactive le flex sur un dessin vectoriel (coordonnées absolues)                                |
 
 ---
 

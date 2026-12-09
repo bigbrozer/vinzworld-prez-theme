@@ -23,14 +23,14 @@ Le [mode d'emploi](USAGE.md) détaille la suite : écrire ses scènes, produire 
 ## Utiliser le thème
 
 ```tsx
-import {addHeader, C, setupBackground} from 'vinzworld-prez-theme';
+import { addHeader, C, setupBackground } from "vinzworld-prez-theme";
 ```
 
 ```ts
 // vite.config.ts
-import {defineConfig} from 'vite';
-import {vinzworld} from 'vinzworld-prez-theme/vite';
-export default defineConfig({plugins: vinzworld()});
+import { defineConfig } from "vite";
+import { vinzworld } from "vinzworld-prez-theme/vite";
+export default defineConfig({ plugins: vinzworld() });
 ```
 
 La dépendance s'installe depuis GitHub :
